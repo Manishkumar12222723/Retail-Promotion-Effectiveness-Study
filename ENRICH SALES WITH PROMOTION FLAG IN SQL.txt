@@ -1,0 +1,15 @@
+CREATE VIEW sales_enriched AS
+SELECT
+    s.transaction_id,
+    s.product_id,
+    s.store_id,
+    s.sales_date,
+    s.quantity,
+    CASE
+        WHEN p.promo_id IS NOT NULL THEN 1
+        ELSE 0
+    END AS promo_flag
+FROM sales s
+LEFT JOIN promotions p
+    ON s.product_id = p.product_id
+   AND s.sales_date BETWEEN p.start_date AND p.end_date;

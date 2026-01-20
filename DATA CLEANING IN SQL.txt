@@ -1,0 +1,6 @@
+DELETE FROM sales
+WHERE rowid NOT IN (
+    SELECT MIN(rowid)
+    FROM sales
+    GROUP BY product_id, store_id, sales_date
+);

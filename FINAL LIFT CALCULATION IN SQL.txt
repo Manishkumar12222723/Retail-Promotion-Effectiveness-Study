@@ -1,0 +1,12 @@
+SELECT
+    product_id,
+    store_id,
+    ROUND(baseline_sales, 2) AS baseline_sales,
+    ROUND(promo_sales, 2) AS promo_sales,
+    ROUND(
+        (promo_sales - baseline_sales) * 100.0 / baseline_sales,
+        2
+    ) AS lift_percent
+FROM promo_lift_data
+WHERE baseline_sales IS NOT NULL
+  AND promo_sales IS NOT NULL;

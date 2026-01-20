@@ -1,0 +1,26 @@
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    product_name TEXT,
+    category TEXT
+);
+
+CREATE TABLE stores (
+    store_id INTEGER PRIMARY KEY,
+    store_name TEXT,
+    region TEXT
+);
+
+CREATE TABLE promotions (
+    promo_id INTEGER PRIMARY KEY,
+    product_id INTEGER,
+    start_date DATE,
+    end_date DATE
+);
+
+CREATE TABLE sales (
+    transaction_id INTEGER PRIMARY KEY,
+    product_id INTEGER,
+    store_id INTEGER,
+    sales_date DATE,
+    quantity INTEGER
+);

@@ -1,0 +1,9 @@
+SELECT
+    p.category,
+    st.region,
+    SUM(CASE WHEN se.promo_flag = 0 THEN se.quantity END) AS baseline_qty,
+    SUM(CASE WHEN se.promo_flag = 1 THEN se.quantity END) AS promo_qty
+FROM sales_enriched se
+JOIN products p ON se.product_id = p.product_id
+JOIN stores st ON se.store_id = st.store_id
+GROUP BY p.category, st.region;

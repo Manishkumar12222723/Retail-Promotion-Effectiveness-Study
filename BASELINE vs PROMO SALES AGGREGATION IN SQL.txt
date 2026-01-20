@@ -1,0 +1,10 @@
+SELECT * FROM sales_enriched;
+
+CREATE VIEW promo_lift_data AS
+SELECT
+    product_id,
+    store_id,
+    AVG(CASE WHEN promo_flag = 0 THEN quantity END) AS baseline_sales,
+    AVG(CASE WHEN promo_flag = 1 THEN quantity END) AS promo_sales
+FROM sales_enriched
+GROUP BY product_id, store_id;
